@@ -5,6 +5,8 @@ import { useToast } from "../../../contexts/ToastContext";
 import Button from "../../../components/Button";
 import TextField from "../../../components/TextField";
 import Checkbox from "../../../components/Checkbox";
+import { loginApi, getProfile } from "../../../api/auth";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -14,6 +16,7 @@ const Login = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const { showSuccess, showError } = useToast();
+  const navigate = useNavigate();
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({
@@ -25,7 +28,6 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Validation
     if (!formData.email || !formData.password) {
       showError("Vui lòng nhập đầy đủ email và mật khẩu", {
         title: "Lỗi đăng nhập",
@@ -45,22 +47,32 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
+      // Call login API
+      await loginApi({ email: formData.email, password: formData.password });
+
+      // Get profile to determine role
+      const profile = await getProfile();
+      // Expect roles array, e.g., ['user'] or ['admin']
+      const roles = (profile && profile.roles) || [];
+      const isAdmin = Array.isArray(roles) && roles.some(r => String(r).toLowerCase() === 'admin' || (r && r.name && String(r.name).toLowerCase() === 'admin'));
+
+      try {
+        localStorage.setItem('userRole', isAdmin ? 'admin' : 'user');
+      } catch {}
+
       showSuccess("Đăng nhập thành công!", {
         title: "Thành công",
-        duration: 3000
+        duration: 2000
       });
-      
-      // Reset form
-      setFormData({
-        email: "",
-        password: "",
-        rememberMe: false,
-      });
+
+      // Navigate based on role
+      if (isAdmin) {
+        navigate('/admin/dashboard', { replace: true });
+      } else {
+        navigate('/', { replace: true });
+      }
     } catch (error) {
-      showError("Đăng nhập thất bại. Vui lòng thử lại.", {
+      showError(error?.message || "Đăng nhập thất bại. Vui lòng thử lại.", {
         title: "Lỗi đăng nhập",
         duration: 4000
       });
@@ -91,10 +103,7 @@ const Login = () => {
   };
 
   const handleRegister = () => {
-    showSuccess("Chuyển đến trang đăng ký (Demo)", {
-      title: "Đăng ký",
-      duration: 3000
-    });
+    navigate('/auth/register');
   };
 
   return (

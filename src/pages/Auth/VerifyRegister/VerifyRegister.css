@@ -1,0 +1,111 @@
+/* Verify Register Page */
+.verify-page {
+  min-height: 100vh;
+  background: var(--bg-demo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+}
+
+.verify-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Card */
+.verify-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-secondary);
+  padding: var(--spacing-4xl);
+  width: 100%;
+}
+
+/* Header */
+.verify-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.verify-header h1 {
+  color: var(--color-primary);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-sm);
+}
+
+.verify-header p {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-base);
+  margin: 0;
+}
+
+/* Form */
+.verify-form {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-xl);
+}
+
+.form-actions .btn {
+  width: 100%;
+}
+
+/* Loading */
+.btn-loading {
+  position: relative;
+  color: transparent;
+}
+
+.btn-loading::after {
+  content: '';
+  position: absolute;
+  width: var(--spacing-lg);
+  height: var(--spacing-lg);
+  top: 50%;
+  left: 50%;
+  margin-left: calc(-1 * var(--spacing-lg) / 2);
+  margin-top: calc(-1 * var(--spacing-lg) / 2);
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: var(--radius-full);
+  animation: btn-spin 1s linear infinite;
+}
+
+@keyframes btn-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .verify-page {
+    padding: var(--spacing-lg);
+  }
+  
+  .verify-card {
+    padding: var(--spacing-3xl);
+  }
+  
+  .verify-header h1 {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .verify-page {
+    padding: var(--spacing-md);
+  }
+  
+  .verify-card {
+    padding: var(--spacing-2xl);
+  }
+  
+  .verify-header h1 {
+    font-size: var(--font-size-2xl);
+  }
+}
