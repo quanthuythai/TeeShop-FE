@@ -1,0 +1,196 @@
+/* TextField Container */
+.textfield-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+/* Label Styles */
+.textfield-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.textfield-required {
+  color: var(--color-error);
+  margin-left: var(--spacing-xs);
+}
+
+/* TextField Wrapper */
+.textfield-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* TextField Base Styles */
+.textfield {
+  width: 100%;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: all var(--transition-normal);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.textfield::placeholder {
+  color: var(--text-quaternary);
+}
+
+/* TextField Sizes */
+.textfield-small {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-xs);
+  min-height: var(--input-height-sm);
+}
+
+.textfield-medium {
+  padding: var(--spacing-sm) var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  min-height: var(--input-height-md);
+}
+
+.textfield-large {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  min-height: var(--input-height-lg);
+}
+
+/* TextField States */
+.textfield:hover:not(.textfield-disabled) {
+  border-color: var(--text-quaternary);
+}
+
+.textfield-focused {
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+.textfield-focused:hover {
+  border-color: var(--border-focus);
+}
+
+/* Error State */
+.textfield-error {
+  border-color: var(--border-error);
+}
+
+.textfield-error:hover:not(.textfield-disabled) {
+  border-color: var(--border-error);
+}
+
+.textfield-error:focus {
+  border-color: var(--border-error);
+  box-shadow: var(--focus-ring-error);
+}
+
+/* Disabled State */
+.textfield-disabled {
+  background-color: var(--bg-secondary);
+  color: var(--text-quaternary);
+  cursor: not-allowed;
+  border-color: var(--border-secondary);
+}
+
+.textfield-disabled::placeholder {
+  color: var(--text-quaternary);
+}
+
+/* Full Width */
+.textfield-full-width {
+  width: 100%;
+}
+
+/* Helper Text and Error Message */
+.textfield-helper-text {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-top: var(--spacing-xs);
+}
+
+.textfield-error-message {
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+  margin-top: var(--spacing-xs);
+}
+
+/* Textarea Support */
+.textfield[type="textarea"] {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Search Input */
+.textfield[type="search"] {
+  padding-left: 40px;
+}
+
+.textfield-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Password Input */
+.textfield[type="password"] {
+  padding-right: 40px;
+}
+
+.textfield-password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+}
+
+.textfield-password-toggle:hover {
+  color: #6b7280;
+}
+
+/* Number Input */
+.textfield[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.textfield[type="number"]::-webkit-outer-spin-button,
+.textfield[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* File Input */
+.textfield[type="file"] {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.textfield[type="file"]::-webkit-file-upload-button {
+  background: #1c5b41;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin-right: 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.textfield[type="file"]::-webkit-file-upload-button:hover {
+  background: #164a35;
+}
