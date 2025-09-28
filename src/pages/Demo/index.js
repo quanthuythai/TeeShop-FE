@@ -1,17 +1,22 @@
-import React, { useState } from 'react';
-import '../../styles/variables.css';
-import './Demo.css';
-import Button from '../../components/Button';
-import TextField from '../../components/TextField';
-import Checkbox from '../../components/Checkbox';
+import React, { useState } from "react";
+import "../../styles/variables.css";
+import "./Demo.css";
+import { useToast } from "../../contexts/ToastContext";
+import Button from "../../components/Button";
+import TextField from "../../components/TextField";
+import Checkbox from "../../components/Checkbox";
 
 const Demo = () => {
-  const [textValue, setTextValue] = useState('');
+  const [textValue, setTextValue] = useState("");
   const [checkboxValue, setCheckboxValue] = useState(false);
   const [checkboxValue2, setCheckboxValue2] = useState(false);
+  const { showSuccess, showError, showWarning, showInfo } = useToast();
 
   const handleButtonClick = () => {
-    alert('Button clicked!');
+    showSuccess("Button clicked successfully!", {
+      title: "Success",
+      duration: 3000,
+    });
   };
 
   const handleTextChange = (e) => {
@@ -24,6 +29,34 @@ const Demo = () => {
 
   const handleCheckboxChange2 = (checked) => {
     setCheckboxValue2(checked);
+  };
+
+  const handleSuccessToast = () => {
+    showSuccess("Operation completed successfully!", {
+      title: "Success",
+      duration: 4000,
+    });
+  };
+
+  const handleErrorToast = () => {
+    showError("Something went wrong. Please try again.", {
+      title: "Error",
+      duration: 5000,
+    });
+  };
+
+  const handleWarningToast = () => {
+    showWarning("Please check your input before proceeding.", {
+      title: "Warning",
+      duration: 4000,
+    });
+  };
+
+  const handleInfoToast = () => {
+    showInfo("This is an informational message.", {
+      title: "Information",
+      duration: 3000,
+    });
   };
 
   return (
@@ -43,7 +76,7 @@ const Demo = () => {
             </div>
           </div>
         </header>
-        
+
         {/* Button Demo */}
         <section className="demo-section">
           <h2>Button Components</h2>
@@ -51,22 +84,36 @@ const Demo = () => {
             <div className="demo-item">
               <h3>Primary Buttons</h3>
               <div className="button-group">
-                <Button size="small" onClick={handleButtonClick}>Small</Button>
-                <Button size="medium" onClick={handleButtonClick}>Medium</Button>
-                <Button size="large" onClick={handleButtonClick}>Large</Button>
+                <Button size="small" onClick={handleButtonClick}>
+                  Small
+                </Button>
+                <Button size="medium" onClick={handleButtonClick}>
+                  Medium
+                </Button>
+                <Button size="large" onClick={handleButtonClick}>
+                  Large
+                </Button>
               </div>
             </div>
-            
+
             <div className="demo-item">
               <h3>Button Variants</h3>
               <div className="button-group">
-                <Button variant="primary" onClick={handleButtonClick}>Primary</Button>
-                <Button variant="secondary" onClick={handleButtonClick}>Secondary</Button>
-                <Button variant="outline" onClick={handleButtonClick}>Outline</Button>
-                <Button variant="ghost" onClick={handleButtonClick}>Ghost</Button>
+                <Button variant="primary" onClick={handleButtonClick}>
+                  Primary
+                </Button>
+                <Button variant="secondary" onClick={handleButtonClick}>
+                  Secondary
+                </Button>
+                <Button variant="outline" onClick={handleButtonClick}>
+                  Outline
+                </Button>
+                <Button variant="ghost" onClick={handleButtonClick}>
+                  Ghost
+                </Button>
               </div>
             </div>
-            
+
             <div className="demo-item">
               <h3>Button States</h3>
               <div className="button-group">
@@ -103,32 +150,20 @@ const Demo = () => {
                 />
               </div>
             </div>
-            
+
             <div className="demo-item">
               <h3>TextField Sizes</h3>
               <div className="textfield-group">
-                <TextField
-                  size="small"
-                  placeholder="Small size"
-                />
-                <TextField
-                  size="medium"
-                  placeholder="Medium size"
-                />
-                <TextField
-                  size="large"
-                  placeholder="Large size"
-                />
+                <TextField size="small" placeholder="Small size" />
+                <TextField size="medium" placeholder="Medium size" />
+                <TextField size="large" placeholder="Large size" />
               </div>
             </div>
-            
+
             <div className="demo-item">
               <h3>TextField States</h3>
               <div className="textfield-group">
-                <TextField
-                  label="Normal"
-                  placeholder="Normal state"
-                />
+                <TextField label="Normal" placeholder="Normal state" />
                 <TextField
                   label="Error"
                   placeholder="Error state"
@@ -167,68 +202,65 @@ const Demo = () => {
                   checked={checkboxValue2}
                   onChange={handleCheckboxChange2}
                 />
-                <Checkbox
-                  label="Checkbox disabled"
-                  disabled={true}
-                />
+                <Checkbox label="Checkbox disabled" disabled={true} />
               </div>
             </div>
-            
+
             <div className="demo-item">
               <h3>Checkbox Sizes</h3>
               <div className="checkbox-group">
-                <Checkbox
-                  size="small"
-                  label="Small checkbox"
-                />
-                <Checkbox
-                  size="medium"
-                  label="Medium checkbox"
-                />
-                <Checkbox
-                  size="large"
-                  label="Large checkbox"
+                <Checkbox size="small" label="Small checkbox" />
+                <Checkbox size="medium" label="Medium checkbox" />
+                <Checkbox size="large" label="Large checkbox" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Toast Demo */}
+        <section className="demo-section">
+          <h2>Toast Notifications</h2>
+          <div className="demo-grid">
+            <div className="demo-item">
+              <h3>Toast Types</h3>
+              <div className="button-group">
+                <Button variant="primary" onClick={handleSuccessToast}>
+                  Success Toast
+                </Button>
+                <Button variant="secondary" onClick={handleErrorToast}>
+                  Error Toast
+                </Button>
+                <Button variant="outline" onClick={handleWarningToast}>
+                  Warning Toast
+                </Button>
+                <Button variant="ghost" onClick={handleInfoToast}>
+                  Info Toast
+                </Button>
+              </div>
+            </div>
+
+            <div className="demo-item">
+              <h3>Interactive Demo</h3>
+              <div className="textfield-group">
+                <TextField
+                  label="Test Input"
+                  placeholder="Type something and see toast on change"
+                  value={textValue}
+                  onChange={(e) => {
+                    setTextValue(e.target.value);
+                    if (e.target.value.length > 0) {
+                      showInfo(`You typed: "${e.target.value}"`, {
+                        title: "Input Changed",
+                        duration: 2000,
+                      });
+                    }
+                  }}
                 />
               </div>
             </div>
           </div>
         </section>
 
-        {/* Usage Examples */}
-        <section className="demo-section">
-          <h2>Cách sử dụng</h2>
-          <div className="usage-examples">
-            <div className="usage-item">
-              <h3>Button</h3>
-              <pre><code>{`<Button 
-  variant="primary" 
-  size="medium" 
-  onClick={handleClick}
->
-  Click me
-</Button>`}</code></pre>
-            </div>
-            
-            <div className="usage-item">
-              <h3>TextField</h3>
-              <pre><code>{`<TextField
-  label="Tên đăng nhập"
-  placeholder="Nhập tên đăng nhập"
-  value={value}
-  onChange={handleChange}
-/>`}</code></pre>
-            </div>
-            
-            <div className="usage-item">
-              <h3>Checkbox</h3>
-              <pre><code>{`<Checkbox
-  label="Tôi đồng ý với điều khoản"
-  checked={checked}
-  onChange={handleChange}
-/>`}</code></pre>
-            </div>
-          </div>
-        </section>
       </div>
     </div>
   );
