@@ -1,9 +1,10 @@
 import 'cross-fetch/polyfill';
+import { getToken } from './auth';
 export const API_BASE_URL = '/api/v1';
 
 function getAuthToken() {
   try {
-    return localStorage.getItem('accessToken') || '';
+    return getToken() || '';
   } catch {
     return '';
   }

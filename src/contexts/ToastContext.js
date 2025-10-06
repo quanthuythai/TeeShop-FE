@@ -36,7 +36,6 @@ export const ToastProvider = ({ children }) => {
     setToasts([]);
   }, []);
 
-  // Convenience methods
   const showSuccess = useCallback((message, options = {}) => {
     return addToast({
       type: 'success',
@@ -88,7 +87,6 @@ export const ToastProvider = ({ children }) => {
   );
 };
 
-// Toast Container Component
 const ToastContainer = ({ toasts, onRemove }) => {
   return (
     <div className="toast-container">

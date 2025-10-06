@@ -1,4 +1,3 @@
-/* Login Page */
 .login-page {
   min-height: 100vh;
   background: var(--bg-demo);
@@ -13,7 +12,6 @@
   max-width: 400px;
 }
 
-/* Login Card */
 .login-card {
   background: var(--bg-primary);
   border-radius: var(--radius-2xl);
@@ -23,7 +21,6 @@
   width: 100%;
 }
 
-/* Login Header */
 .login-header {
   text-align: center;
   margin-bottom: var(--spacing-xl);
@@ -42,7 +39,6 @@
   margin: 0;
 }
 
-/* Login Form */
 .login-form {
   margin-bottom: var(--spacing-lg);
 }
@@ -82,7 +78,6 @@
   width: 100%;
 }
 
-/* Divider */
 .divider {
   position: relative;
   text-align: center;
@@ -108,7 +103,6 @@
   z-index: 1;
 }
 
-/* Social Login */
 .social-login {
   display: flex;
   flex-direction: column;
@@ -137,26 +131,28 @@
 }
 
 .google-button {
-  border-color: #dadce0;
-  color: #3c4043;
+  border-color: #9ca3af !important;
+  color: #3c4043 !important;
 }
 
 .google-button:hover {
-  border-color: #dadce0;
-  background-color: #f8f9fa;
+  border-color: #ef4444 !important;
+  background-color: transparent !important;
+  color: #ef4444 !important;
 }
 
 .facebook-button {
-  border-color: #1877F2;
-  color: #1877F2;
+  border-color: #9ca3af !important;
+  color: #3c4043 !important;
 }
 
 .facebook-button:hover {
-  border-color: #1877F2;
-  background-color: #f0f2f5;
+  border-color: #3b82f6 !important;
+  
+  color: #3b82f6 !important;
+  background-color: transparent !important;
 }
 
-/* Login Footer */
 .login-footer {
   text-align: center;
 }
@@ -182,7 +178,6 @@
   text-decoration: underline;
 }
 
-/* Loading State */
 .btn-loading {
   position: relative;
   color: transparent;
@@ -208,7 +203,6 @@
   100% { transform: rotate(360deg); }
 }
 
-/* Responsive Design */
 @media (max-width: 640px) {
   .login-page {
     padding: var(--spacing-lg);
@@ -251,7 +245,6 @@
   }
 }
 
-/* Focus States */
 .forgot-password-link:focus,
 .register-link:focus {
   outline: 2px solid var(--color-primary);
@@ -259,7 +252,6 @@
   border-radius: var(--radius-sm);
 }
 
-/* Animation */
 .login-card {
   animation: login-slide-in 0.5s ease-out;
 }
@@ -275,12 +267,10 @@
   }
 }
 
-/* Hover Effects */
 .login-card:hover {
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
-/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .login-card {
     animation: none;

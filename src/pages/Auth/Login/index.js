@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "../../../styles/variables.css";
 import "./Login.css";
 import { useToast } from "../../../contexts/ToastContext";
+import { useAuth } from "../../../contexts/auth";
 import Button from "../../../components/Button";
 import TextField from "../../../components/TextField";
 import Checkbox from "../../../components/Checkbox";
@@ -16,6 +17,7 @@ const Login = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const { showSuccess, showError } = useToast();
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleInputChange = (field, value) => {
@@ -47,25 +49,20 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      // Call login API
-      await loginApi({ email: formData.email, password: formData.password });
+      await loginApi({ email: formData.email, password: formData.password }, formData.rememberMe);
 
-      // Get profile to determine role
       const profile = await getProfile();
-      // Expect roles array, e.g., ['user'] or ['admin']
-      const roles = (profile && profile.roles) || [];
-      const isAdmin = Array.isArray(roles) && roles.some(r => String(r).toLowerCase() === 'admin' || (r && r.name && String(r.name).toLowerCase() === 'admin'));
-
-      try {
-        localStorage.setItem('userRole', isAdmin ? 'admin' : 'user');
-      } catch {}
-
+      
+      login(profile);
+      
       showSuccess("Đăng nhập thành công!", {
         title: "Thành công",
         duration: 2000
       });
 
-      // Navigate based on role
+      const roles = (profile && profile.roles) || [];
+      const isAdmin = Array.isArray(roles) && roles.some(r => String(r).toLowerCase() === 'admin' || (r && r.name && String(r.name).toLowerCase() === 'admin'));
+      
       if (isAdmin) {
         navigate('/admin/dashboard', { replace: true });
       } else {
@@ -82,10 +79,7 @@ const Login = () => {
   };
 
   const handleForgotPassword = () => {
-    showSuccess("Liên kết khôi phục mật khẩu đã được gửi đến email của bạn", {
-      title: "Khôi phục mật khẩu",
-      duration: 4000
-    });
+    navigate('/auth/forgot-password');
   };
 
   const handleGoogleLogin = () => {
